@@ -150,6 +150,7 @@
                             javax.servlet.*; version="${imp.pkg.version.javax.servlet}",
                             org.apache.commons.lang3,
                             org.apache.commons.logging,
+                            org.slf4j,
                             org.apache.http.entity,
                             org.apache.http.impl,
                             org.apache.http.util,
