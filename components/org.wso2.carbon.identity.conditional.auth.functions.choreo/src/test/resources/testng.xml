@@ -23,6 +23,7 @@
         <parameter name="scriptEngine" value="graaljs"/>
         <classes>
             <class name="org.wso2.carbon.identity.conditional.auth.functions.choreo.CallChoreoFunctionImplTest"/>
+            <class name="org.wso2.carbon.identity.conditional.auth.functions.choreo.LoggingContextAwareCallbackTest"/>
         </classes>
     </test>
 </suite>

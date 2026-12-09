@@ -300,7 +300,7 @@ public class CallChoreoFunctionImpl implements CallChoreoFunction {
                 .getClient(tenantDomain);
         LOG.info("CloseableHttpAsyncClient executing access token request for session data key: " +
                 accessTokenRequestHelper.authenticationContext.getContextIdentifier());
-        client.execute(request, accessTokenRequestHelper);
+        client.execute(request, new LoggingContextAwareCallback<>(accessTokenRequestHelper));
     }
 
     private class AccessTokenRequestHelper implements FutureCallback<HttpResponse> {
@@ -478,7 +478,7 @@ public class CallChoreoFunctionImpl implements CallChoreoFunction {
                                     .get() < maxRequestAttemptsForChoreoAPIEndpointTimeout) {
                                 LOG.info("Retrying request for session data key: " +
                                         authenticationContext.getContextIdentifier());
-                                client.execute(request, this);
+                                client.execute(request, new LoggingContextAwareCallback<>(this));
                                 requestAttemptCountForChoreoAPIEndpointTimeOut.incrementAndGet();
                             } else {
                                 LOG.warn("Maximum request attempt count exceeded for session data key: " +
@@ -506,7 +506,7 @@ public class CallChoreoFunctionImpl implements CallChoreoFunction {
                     }
                 };
 
-                client.execute(request, callChoreoEndpointCallback);
+                client.execute(request, new LoggingContextAwareCallback<>(callChoreoEndpointCallback));
             } catch (UnsupportedEncodingException e) {
                 LOG.error("Error while constructing request payload for calling choreo endpoint. session data key: " +
                         authenticationContext.getContextIdentifier(), e);
